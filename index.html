@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lit &amp; Comp I — All 100 Exact Exam Questions (Thu 12/17)</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --card-hi:#273549; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --green:#22c55e; --blue:#38bdf8; --purple:#c084fc; --amber:#fbbf24; --red:#f87171; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding:16px; max-width:1020px; margin:0 auto; }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--border); margin-bottom:14px; }
+  h1 { font-size:1.38rem; font-weight:800; }
+  .sub { font-size:.84rem; color:var(--muted); }
+  .pill { font-size:.82rem; font-weight:700; padding:5px 11px; border-radius:999px; background:rgba(56,189,248,.16); border:1px solid var(--blue); color:#bae6fd; }
+  nav.tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; position:sticky; top:0; background:rgba(15,23,42,.96); padding:10px 0; z-index:10; }
+  nav.tabs button { background:var(--card); color:var(--muted); border:1px solid var(--border); padding:9px 14px; border-radius:10px; font-size:.9rem; font-weight:700; cursor:pointer; }
+  nav.tabs button.active { background:var(--blue); color:#082f49; border-color:var(--blue); }
+  .panel { display:none; } .panel.active { display:block; }
+  .fc-wrap, .game-wrap { max-width:740px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+  .fc-topbar { display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; }
+  .fc-filters { display:flex; flex-wrap:wrap; gap:6px; }
+  .fc-filters button { background:var(--card); color:var(--muted); border:1px solid var(--border); padding:6px 11px; border-radius:999px; font-size:.8rem; font-weight:700; cursor:pointer; }
+  .fc-filters button.active { background:var(--blue); color:#082f49; border-color:var(--blue); }
+  .mc-toggle { background:var(--card); color:var(--amber); border:2px solid var(--amber); padding:6px 12px; border-radius:999px; font-size:.82rem; font-weight:800; cursor:pointer; }
+  .mc-toggle.on { background:var(--amber); color:#1c1917; }
+  .progress-track { height:10px; background:var(--card); border-radius:999px; overflow:hidden; border:1px solid var(--border); }
+  .progress-fill { height:100%; background:var(--green); width:0%; transition:width .2s; }
+  .fc-card, .game-qcard { background:var(--card); border:2px solid var(--border); border-radius:18px; min-height:270px; padding:22px; display:flex; flex-direction:column; justify-content:center; gap:12px; }
+  .fc-cat { font-size:.76rem; text-transform:uppercase; letter-spacing:.08em; color:var(--amber); font-weight:800; text-align:center; }
+  .fc-front { font-size:1.15rem; font-weight:800; }
+  .fc-back { font-size:1.15rem; font-weight:800; color:var(--green); text-align:center; }
+  .fc-hint { font-size:.88rem; color:var(--muted); }
+  .mc-opts { display:flex; flex-direction:column; gap:8px; margin-top:4px; }
+  .opt { width:100%; text-align:left; background:#0b1220; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:12px 14px; font-size:.95rem; font-weight:600; cursor:pointer; }
+  .opt:hover:not(:disabled) { border-color:var(--blue); }
+  .opt.correct { background:rgba(34,197,94,.22); border-color:var(--green); color:#bbf7d0; }
+  .opt.wrong { background:rgba(248,113,113,.22); border-color:var(--red); color:#fecaca; }
+  .btn-row { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  .btn { background:var(--card-hi); color:var(--text); border:1px solid var(--border); padding:9px 15px; border-radius:10px; font-size:.88rem; font-weight:700; cursor:pointer; }
+  .btn.green { background:rgba(34,197,94,.2); border-color:var(--green); color:#bbf7d0; }
+  .btn.red { background:rgba(248,113,113,.2); border-color:var(--red); color:#fecaca; }
+  .boss-select { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px; }
+  .boss-pick { background:var(--card); border:2px solid var(--border); border-radius:12px; padding:10px; text-align:center; cursor:pointer; color:var(--text); font-weight:700; font-size:.82rem; }
+  .boss-pick.active { border-color:var(--amber); background:#262038; }
+  .boss-pick.defeated { border-color:var(--green); opacity:.85; }
+  .arena { background:linear-gradient(135deg,#1e3a8a 0%,#312e81 100%); border:2px solid #4338ca; border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .hud { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-weight:800; font-size:.92rem; }
+  .boss-row { display:flex; align-items:center; gap:14px; }
+  .boss-avatar { font-size:3.1rem; line-height:1; transition:transform .15s; }
+  .boss-avatar.hit { transform:scale(1.2) rotate(-8deg); filter:drop-shadow(0 0 12px #f87171); }
+  .hp-wrap { flex:1; }
+  .hp-track { height:16px; background:#0f172a; border-radius:999px; overflow:hidden; border:1px solid #475569; margin-top:4px; }
+  .hp-fill { height:100%; background:linear-gradient(90deg,#ef4444,#f97316); width:100%; transition:width .3s; }
+  .dmg-banner { text-align:center; font-weight:800; font-size:.95rem; min-height:24px; color:var(--amber); }
+  .powerups { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+  .pwr { background:#0b1220; color:var(--amber); border:1px solid var(--amber); padding:6px 12px; border-radius:999px; font-size:.82rem; font-weight:800; cursor:pointer; }
+  .pwr:disabled { opacity:.35; cursor:not-allowed; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:8px; }
+  .card h2 { font-size:1.02rem; color:var(--blue); }
+  table { width:100%; border-collapse:collapse; font-size:.86rem; }
+  th, td { padding:6px 8px; border-bottom:1px solid var(--border); text-align:left; }
+  th { color:var(--amber); background:#0b1220; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Lit &amp; Comp I — All 100 Exact Exam Questions</h1>
+    <div class="sub">Thu Dec 17 · 8:00–9:15 AM · Room 229 (Mr. Drye) · Word-for-Word from Practice Review TEST</div>
+  </div>
+  <span class="pill">🎯 Need 87.5%+ to keep A- (currently 90.63%)</span>
+</header>
+
+<nav class="tabs">
+  <button class="active" onclick="showTab('cards', this)">1. All 100 Exact Questions</button>
+  <button onclick="showTab('game', this)">2. 🎮 Lit Boss Rush</button>
+  <button onclick="showTab('cheat', this)">3. Quick Answer Key &amp; Lit Devices</button>
+</nav>
+
+<section id="cards" class="panel active">
+  <div class="fc-wrap">
+    <div class="fc-topbar">
+      <div class="fc-filters">
+        <button class="active" onclick="filterCards('all', this)">All (100)</button>
+        <button onclick="filterCards('stories1', this)">#1–15 Stories 1</button>
+        <button onclick="filterCards('stories2', this)">#16–45 Stories 2</button>
+        <button onclick="filterCards('kite', this)">🪁 #46–60 Kite</button>
+        <button onclick="filterCards('omm_match', this)">🐭 #61–70 Match</button>
+        <button onclick="filterCards('omm', this)">🌾 #71–100 OMM</button>
+        <button onclick="filterCards('missed', this)" id="missed-btn">🔁 Missed (0)</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="mc-toggle on" id="mc-toggle" onclick="toggleMC()">🧠 MC: ON</button>
+        <button class="mc-toggle" id="diff-toggle" onclick="toggleEasy()">🔥 Real 4 Choices</button>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:.84rem;color:var(--muted)">
+      <span id="fc-counter">Question 1 of 100</span>
+      <span id="fc-score">Got it: 0 · Missed: 0</span>
+      <div style="display:flex;gap:6px">
+        <button class="btn" style="padding:4px 10px;font-size:.78rem" onclick="shuffleDeck()">🔀 Shuffle</button>
+        <button class="btn red" id="rereview-top" style="padding:4px 12px;font-size:.78rem;display:none" onclick="startMissedReview()">🔁 Re-Review Missed (0)</button>
+        <button class="btn" style="padding:4px 10px;font-size:.78rem" onclick="resetProgress()">🗑️ Reset</button>
+      </div>
+    </div>
+    <div id="round-banner" style="display:none;background:rgba(248,113,113,.18);border:1px solid var(--red);border-radius:12px;padding:12px 14px;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <span id="round-msg" style="font-weight:800;color:#fecaca"></span>
+      <button class="btn red" style="padding:7px 14px" onclick="startMissedReview()">🔁 Re-Review Missed Now</button>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="fc-bar"></div></div>
+    <div class="fc-card" id="fc-card" onclick="onCardClick()">
+      <div class="fc-cat" id="fc-cat"></div>
+      <div class="fc-front" id="fc-front"></div>
+      <div class="fc-back" id="fc-back" style="display:none"></div>
+      <div class="mc-opts" id="mc-opts"></div>
+      <div class="fc-hint" id="fc-hint"></div>
+    </div>
+    <div class="btn-row" id="flip-controls" style="display:none">
+      <button class="btn" onclick="prevCard()">← Prev</button>
+      <button class="btn red" onclick="markCard(false)">🔁 Drill Again</button>
+      <button class="btn green" onclick="markCard(true)">✅ Got It</button>
+    </div>
+    <div class="btn-row" id="mc-controls">
+      <button class="btn" onclick="prevCard()">← Prev</button>
+      <button class="btn green" onclick="nextCard()">Next Question →</button>
+    </div>
+  </div>
+</section>
+
+<section id="game" class="panel">
+  <div class="game-wrap">
+    <div class="boss-select" id="boss-select"></div>
+    <div class="arena">
+      <div class="hud">
+        <span id="g-hearts">❤️❤️❤️❤️❤️</span>
+        <span id="g-streak" style="color:var(--amber)">🔥 Streak: 0 (1x)</span>
+        <span id="g-score" style="color:var(--green)">🏆 0 pts</span>
+      </div>
+      <div class="boss-row">
+        <div class="boss-avatar" id="g-avatar">👜</div>
+        <div class="hp-wrap">
+          <div style="display:flex;justify-content:space-between;font-weight:800;font-size:.95rem">
+            <span id="g-boss-name">Boss 1: Short Stories 1</span>
+            <span id="g-hp-txt" style="color:#fca5a5">100 / 100 HP</span>
+          </div>
+          <div class="hp-track"><div class="hp-fill" id="g-hp-bar"></div></div>
+        </div>
+      </div>
+      <div class="dmg-banner" id="g-banner">Answer right to attack! Missed questions auto-save for re-review.</div>
+      <div class="powerups">
+        <button class="pwr" id="pwr-5050" onclick="use5050()">✂️ 50/50 (<span id="c-5050">1</span>)</button>
+        <button class="pwr" id="pwr-heal" onclick="useHeal()">💚 Heal +1 ❤️ (<span id="c-heal">1</span>)</button>
+        <button class="pwr" style="border-color:var(--blue);color:var(--blue)" onclick="startBoss(currentBossIdx)">🔄 Restart Boss</button>
+      </div>
+    </div>
+    <div class="game-qcard">
+      <div id="g-qtext" style="font-size:1.12rem;font-weight:800"></div>
+      <div class="mc-opts" id="g-opts"></div>
+      <div id="g-exp" style="font-size:.9rem;color:var(--muted);display:none"></div>
+      <div class="btn-row" style="margin-top:4px"><button class="btn green" id="g-next" style="display:none" onclick="nextGameQ()">Next Attack →</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="cheat" class="panel">
+  <div class="grid">
+    <div class="card">
+      <h2>🐭 Of Mice &amp; Men Matching Key (#61–70)</h2>
+      <table>
+        <tr><th>#</th><th>Clue</th><th>Character</th></tr>
+        <tr><td>61</td><td>Huge, shapeless face, dragging feet</td><td><strong>Lennie (BC)</strong></td></tr>
+        <tr><td>62</td><td>Small, quick, restless eyes, bony nose</td><td><strong>George (A)</strong></td></tr>
+        <tr><td>63</td><td>Stoop-shouldered old man, no hand</td><td><strong>Candy (AD)</strong></td></tr>
+        <tr><td>64</td><td>Stocky, black vest/coat, square steel buckle</td><td><strong>the Boss (AC)</strong></td></tr>
+        <tr><td>65</td><td>Curled hair, left work glove, boxer crouch</td><td><strong>Curley (AB)</strong></td></tr>
+        <tr><td>66</td><td>Rouged lips, red nails/mules, sausage curls</td><td><strong>Curley's wife (D)</strong></td></tr>
+        <tr><td>67</td><td>Crushed Stetson, moved with "majesty"</td><td><strong>Slim (C)</strong></td></tr>
+        <tr><td>68</td><td>Powerful, big-stomached, cold/heartless</td><td><strong>Carlson (AE)</strong></td></tr>
+        <tr><td>69</td><td>Fat old woman, bull's-eye glasses, apron</td><td><strong>Aunt Clara (E)</strong></td></tr>
+        <tr><td>70</td><td>Stable buck &amp; cripple, segregated</td><td><strong>Crooks (B)</strong></td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h2>📚 High-Frequency Literary Devices on This Exam</h2>
+      <div style="font-size:.88rem;color:var(--muted)">
+        <strong>Direct vs. Indirect Char.:</strong> Direct = tells you ("very blond hair"); Indirect = you infer from clues/dialogue.<br><br>
+        <strong>Dynamic vs. Static:</strong> Dynamic = changes (Rainsford, Giant, George); Static = stays same (Mrs. Coble).<br><br>
+        <strong>POV:</strong> 1st = "I" (Goin' Fishin'); 3rd Limited = 1 mind (Teenage Wasteland); 3rd Omniscient = all minds (Selfish Giant).<br><br>
+        <strong>Irony:</strong> Situational = opposite happens (Mrs. Jones kindness, Mandarin's walls); Verbal = ironic words ("unforgettable son").<br><br>
+        <strong>Quick Hits:</strong> Simile = "like/as" · Oxymoron = opposites ("comradeship with a stranger") · Paradox = true contradiction (Lennie's strength = weakness) · Allegory = whole story = Cold War (Golden Kite) · Allusion = history ref (Civil War).
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const allCards = [{"cat": "stories1", "v": "👜", "f": "#1 [Thank-You Ma'am] A likely message in \"Thank-you Ma'am\" is the idea that sometimes, an act of caring and kindness can go further than punishment and fear. This is the story's which?", "b": "theme", "h": "Theme = the central message or life lesson of a story.", "o": ["symbol", "mood", "cause/effect", "theme"], "a": 3}, {"cat": "stories1", "v": "👜", "f": "#2 [Thank-You Ma'am] Based on her initial reactions, the reader expects Mrs. L. B. W. Jones to physically assault Roger or turn him in to the police. Instead, she takes him home and treats him kindly. This is an example of which?", "b": "situational irony", "h": "Situational irony = when the opposite of what you expect happens.", "o": ["dramatic irony", "verbal irony", "situational irony", "it is, in fact, not irony"], "a": 2}, {"cat": "stories1", "v": "👜", "f": "#3 [Thank-You Ma'am] The author writes that Mrs. L. B. W. Jones, \"...shook him until his teeth rattled.\" This is an example of which?", "b": "hyperbole", "h": "Hyperbole = intentional exaggeration for effect.", "o": ["direct characterization", "exposition", "point of view", "hyperbole"], "a": 3}, {"cat": "stories1", "v": "👜", "f": "#4 [Thank-You Ma'am] The first paragraph states, \"She was a large woman with a large purse... It was about eleven o'clock at night and she was walking alone...\" All of this is which part of the story?", "b": "exposition", "h": "Exposition = the opening that introduces characters and setting.", "o": ["exposition", "rising action", "falling action", "resolution"], "a": 0}, {"cat": "stories1", "v": "👜", "f": "#5 [Thank-You Ma'am] Mrs. Jones notices Roger is out alone late at night, skinny, hungry, and dirty. The reader can draw the conclusion that Roger doesn't have a good situation at home. This is an example of which?", "b": "indirect characterization", "h": "Indirect characterization = the reader infers traits from clues/details.", "o": ["direct characterization", "indirect characterization", "climax", "illusion"], "a": 1}, {"cat": "stories1", "v": "🏝️", "f": "#6 [Most Dangerous Game] Rainsford transitions from being the hunter, to the \"beast at bay\"; he is being hunted. This makes Rainsford which?", "b": "dynamic character", "h": "Dynamic character = changes significantly during the story.", "o": ["round character", "ambiguous character", "dynamic character", "either the protagonist or antagonist"], "a": 2}, {"cat": "stories1", "v": "🏝️", "f": "#7 [Most Dangerous Game] Rainsford struggles to maintain his own sanity and to not be overcome by fear and panic. This is an example of which?", "b": "person vs. self", "h": "Internal struggle against fear/panic = person vs. self.", "o": ["person vs. person", "person vs. self", "person vs. nature", "person vs. fate"], "a": 1}, {"cat": "stories1", "v": "🏝️", "f": "#8 [Most Dangerous Game] Whitney states, \"The old charts call it Ship-Trap Island... Sailors have a curious dread of the place... Some superstition.\" This is an example of which?", "b": "foreshadowing", "h": "Foreshadowing = early clues hinting at danger to come.", "o": ["characterization", "flashback", "foreshadowing", "irony"], "a": 2}, {"cat": "stories1", "v": "🏝️", "f": "#9 [Most Dangerous Game] Which of the following is NOT an example of person vs. nature conflict?", "b": "Rainsford deciding to participate in the hunt", "h": "Falling in the sea, quicksand, and jungle/insects are nature; deciding to join Zaroff's hunt is person vs. person/self.", "o": ["Rainsford deciding to participate in the hunt", "Rainsford falling off the boat into the sea", "Rainsford accidentally stepping into the quicksand", "The dense jungle terrain and insects on the island"], "a": 0}, {"cat": "stories1", "v": "🏝️", "f": "#10 [Most Dangerous Game] At the end of \"The Most Dangerous Game\", how is the person vs. person conflict resolved?", "b": "Rainsford kills Zaroff in his bedroom", "h": "Rainsford swims back, hides in Zaroff's bedroom, wins the duel, and sleeps in Zaroff's bed.", "o": ["Rainsford and Zaroff shake hands and are friends", "Rainsford dies when he jumps off the cliff into the sea", "Zaroff kills Rainsford to end the hunt", "Rainsford kills Zaroff in his bedroom"], "a": 3}, {"cat": "stories1", "v": "🌸", "f": "#11 [The Selfish Giant] Which would be a central theme in \"The Selfish Giant\"?", "b": "redemption and reconciliation", "h": "The Giant repents for his selfishness, welcomes the children, and is redeemed.", "o": ["apology and forgiveness", "the end justifies the means", "redemption and reconciliation", "self-actualization"], "a": 2}, {"cat": "stories1", "v": "🌸", "f": "#12 [The Selfish Giant] The narrator knows the children's thoughts, feelings and emotions, AND expresses that the Giant is angry, sad, and then happy. What POV did Wilde use?", "b": "third person omniscient", "h": "Omniscient = all-knowing narrator who sees into multiple characters' minds.", "o": ["first person", "second person", "third person omniscient", "third person limited"], "a": 2}, {"cat": "stories1", "v": "🌸", "f": "#13 [The Selfish Giant] Which would best describe Wilde's moral message in the story?", "b": "love and generosity transform both the giver and receiver", "h": "When the Giant opens his garden in love, spring returns and transforms him too.", "o": ["love and generosity transform both the giver and receiver", "rules and laws should be followed and keep a community safe and peaceful", "isolation, while lonely, is the best way to prevent someone from getting hurt", "reconciliation is not possible without great acts of repentance"], "a": 0}, {"cat": "stories1", "v": "🌸", "f": "#14 [The Selfish Giant] When the Giant builds the wall around his Garden it primarily symbolizes which?", "b": "emotional isolation", "h": "The physical wall mirrors the Giant shutting love and people out of his heart.", "o": ["the Giant's need for physical protection", "emotional isolation", "deep sadness and regret", "self-fulfilling prophecy"], "a": 1}, {"cat": "stories1", "v": "🌸", "f": "#15 [The Selfish Giant] The Giant transitions from being selfish and mean to selfless and kind. This makes the Giant which?", "b": "dynamic character", "h": "Undergoes a major inner change = dynamic character.", "o": ["dynamic character", "static character", "direct characterization", "indirect characterization"], "a": 0}, {"cat": "stories2", "v": "🎸", "f": "#16 [Teenage Wasteland] At the end of \"Teenage Wasteland\", the reader doesn't know what has happened or will happen to Donny. This means the ending is which?", "b": "ambiguous", "h": "Ambiguous = open-ended / uncertain outcome.", "o": ["symbolic", "climax", "exposition", "ambiguous"], "a": 3}, {"cat": "stories2", "v": "🎸", "f": "#17 [Teenage Wasteland] The narrator states, \"He used to have very blond hair - almost white - cut shorter than the other children...\" This is an example of which?", "b": "direct characterization", "h": "Author directly tells us what Donny looks like = direct characterization.", "o": ["direct characterization", "indirect characterization", "dynamic character", "static character"], "a": 0}, {"cat": "stories2", "v": "🎸", "f": "#18 [Teenage Wasteland] The narrator knows Mrs. Coble's thoughts, feelings and emotions, but only knows what Donny and Cal say and/or do. Which POV is this?", "b": "third person limited", "h": "Third person limited = follows ONE character's inner thoughts only.", "o": ["first person", "second person", "third person omniscient", "third person limited"], "a": 3}, {"cat": "stories2", "v": "🎸", "f": "#19 [Teenage Wasteland] At the beginning, Mrs. Coble is worried about her son. At the end, she is even more worried and confused. This makes Mrs. Coble which type of character?", "b": "static character", "h": "Static character = stays fundamentally the same from start to finish.", "o": ["round character", "dynamic character", "static character", "antagonist"], "a": 2}, {"cat": "stories2", "v": "🎸", "f": "#20 [Teenage Wasteland] Cal's house has loud music, kids lying on couches or shooting hoops, \"spiky and excited, jittering around.\" From this setting description, the reader interprets which?", "b": "mood", "h": "Mood = the atmosphere/feeling created for the reader by the setting.", "o": ["mood", "tone", "exposition", "resolution"], "a": 0}, {"cat": "stories2", "v": "🎸", "f": "#21 [Teenage Wasteland - Excerpt 1] When Daisy first met with the principal, which would best describe her feelings?", "b": "all of these are correct", "h": "Daisy feels defensive/on edge, ashamed/embarrassed, and angry at the meeting.", "o": ["aggressive and angry", "ashamed and embarrassed", "defensive and on edge", "all of these are correct"], "a": 3}, {"cat": "stories2", "v": "🎸", "f": "#22 [Teenage Wasteland - Excerpt 1] While making every effort to help Donny improve at school, Daisy inadvertently does what which leads to negative results?", "b": "neglects her daughter and she grows distant and isolated", "h": "Daisy pours all her energy into Donny while neglecting her daughter Amanda.", "o": ["abandoned her husband and leads to divorce", "loses her job teaching the 4th grade", "neglects her daughter and she grows distant and isolated", "all of these are correct"], "a": 2}, {"cat": "stories2", "v": "🎸", "f": "#23 [Teenage Wasteland - Excerpt 1] Based on sections 13 and 14, Daisy blames who for the current situation with Donny?", "b": "herself", "h": "Daisy constantly blames herself and questions her own parenting.", "o": ["herself", "her husband", "the school", "Donny"], "a": 0}, {"cat": "stories2", "v": "🎸", "f": "#24 [Teenage Wasteland - Excerpt 1] In section 16 Cal states, \"So they're getting on your back at school...\" This is an example of which?", "b": "idiom", "h": "\"Getting on your back\" is a figurative everyday expression = idiom.", "o": ["simile", "sarcasm", "irony", "idiom"], "a": 3}, {"cat": "stories2", "v": "🎸", "f": "#25 [Teenage Wasteland - Excerpt 1] What is the indirect characterization for Cal in section 15?", "b": "Cal is laid back and tries to relate to kids low key", "h": "Cal's casual appearance and relaxed vibe show he tries to relate to teens as a peer.", "o": ["Cal is a buttoned up professional educator", "Cal is laid back and tries to relate to kids low key", "Cal is a sophisticated psychiatrist", "Cal may well be a drunk drug addict"], "a": 1}, {"cat": "stories2", "v": "🐦", "f": "#26 [Initiation] In the end, the \"real initiation\" was which?", "b": "Millicent finding herself and being true to herself", "h": "Millicent realizes she doesn't need the sorority to have identity/worth.", "o": ["Millicent going through the trials of the sorority process", "Millicent finding herself and being true to herself", "Tracy standing by Millicent even when she turned popular", "the other sorority girls learning from and being inspired by Millicent"], "a": 1}, {"cat": "stories2", "v": "🐦", "f": "#27 [Initiation] The author's tone towards sororities could best be described as which?", "b": "suspicious at best, derisive at worst", "h": "Sylvia Plath portrays the sorority as shallow, exclusive, and demeaning.", "o": ["suspicious at best, derisive at worst", "supportive at best, tolerant at worst", "spiteful at best, hateful at worst", "inconclusive at all times"], "a": 0}, {"cat": "stories2", "v": "🐦", "f": "#28 [Initiation] The most likely theme for \"Initiation\" is which?", "b": "self discovery, finding one's true self", "h": "The story centers on Millicent discovering her authentic identity.", "o": ["a person should choose one's friends wisely", "don't follow the crowd, it will usually be trouble", "loneliness and isolation", "self discovery, finding one's true self"], "a": 3}, {"cat": "stories2", "v": "🐦", "f": "#29 [Initiation] Millicent describes Herb's smile as, \"...rather miraculous. It was surely more than was called for in the line of duty.\" Which literary device?", "b": "hyperbole", "h": "Calling a smile \"miraculous\" is deliberate exaggeration = hyperbole.", "o": ["sarcasm", "alliteration", "motif", "hyperbole"], "a": 3}, {"cat": "stories2", "v": "🐦", "f": "#30 [Initiation] \"It was as if she had been sitting for years in a pavilion outside a dance floor, looking in through the windows at the golden interior...\" Which literary device?", "b": "symbolism", "h": "The dance floor/pavilion symbolizes being an outsider looking in at the popular crowd.", "o": ["foreshadowing", "flashback", "symbolism", "allegory"], "a": 2}, {"cat": "stories2", "v": "🐦", "f": "#31 [Initiation - Excerpt 2] It becomes clear to the reader that Bev has a crush on Herb and views Millicent as competition for Herb's affection.", "b": "True", "h": "Bev's jealousy over Herb Dalton is a major reason she is harsh toward Millicent.", "o": ["True", "False"], "a": 0}, {"cat": "stories2", "v": "🐦", "f": "#32 [Initiation - Excerpt 2] At one point Millicent breaks out in laughter and the author writes that she felt, \"comradeship with a stranger\". This is an example of which?", "b": "oxymoron", "h": "\"Comradeship\" (close friend) + \"stranger\" = two opposite ideas combined (oxymoron).", "o": ["allusion", "oxymoron", "idiom", "metaphor"], "a": 1}, {"cat": "stories2", "v": "🐦", "f": "#33 [Initiation - Excerpt 2] In her conversation with Liane Morris, Millicent reaches what conclusion?", "b": "the sorority is really nothing more than an exclusive social club and a way for girls to fit in", "h": "Liane reveals the sorority isn't noble — it's just exclusivity and fitting in.", "o": ["the sorority is needed for any type of social advancement", "she needs the sorority to fulfill her desire for friendship and inclusion", "the sorority is much more than she understands, they serve a variety of community functions", "the sorority is really nothing more than an exclusive social club and a way for girls to fit in"], "a": 3}, {"cat": "stories2", "v": "🐦", "f": "#34 [Initiation - Excerpt 2] \"In his brown suit with the forest-green tie he looked something like a gnome or a cheerful leprechaun.\" Which literary device?", "b": "simile", "h": "Comparison using \"like\" = simile!", "o": ["simile", "metaphor", "personification", "alliteration"], "a": 0}, {"cat": "stories2", "v": "🐦", "f": "#35 [Initiation - Excerpt 2] The \"heatherbirds\" appeal to Millicent for which reason?", "b": "they are unique and individualistic", "h": "Heatherbirds symbolize freedom, uniqueness, and flying solo rather than conforming.", "o": ["they are part of the flock", "they are indistinguishable from other birds", "they are unique and individualistic", "the heatherbirds really have no effect on Millicent"], "a": 2}, {"cat": "stories2", "v": "🎣", "f": "#36 [Goin' Fishin'] When Lionel tells Neal they need to \"go fishin\", \"go fishin\" stands for reconciliation or forgiveness. This means \"go fishin\" is which?", "b": "a symbol", "h": "An activity/object standing for a deeper abstract idea (forgiveness) = symbol.", "o": ["a simile", "a resolution", "a symbol", "a mood"], "a": 2}, {"cat": "stories2", "v": "🎣", "f": "#37 [Goin' Fishin'] Lionel states \"...it is safe in history as the Civil War.\" This is an example of which?", "b": "allusion", "h": "Reference to a real historical event (the Civil War) = allusion.", "o": ["idiom", "symbol", "allegory", "allusion"], "a": 3}, {"cat": "stories2", "v": "🎣", "f": "#38 [Goin' Fishin'] Lionel is the narrator of the story and he is also a participant in the story. This makes the POV which?", "b": "first person", "h": "Narrator is a character inside the story (\"I\") = first person.", "o": ["second person", "third person omniscient", "third person limited", "first person"], "a": 3}, {"cat": "stories2", "v": "🎣", "f": "#39 [Goin' Fishin'] When Lionel recounts the past events of how his family was killed in a boating accident, this part of the narrative is which?", "b": "flashback", "h": "Jumping back to an earlier event in the past = flashback.", "o": ["foreshadowing", "indirect characterization", "setting", "flashback"], "a": 3}, {"cat": "stories2", "v": "🎣", "f": "#40 [Goin' Fishin'] Max (the swim coach) states, \"And you're making him older. Leave him alone. He's fine. We'll look after him.\" This is an example of which?", "b": "indirect characterization", "h": "Dialogue reveals Max's protective, caring character without directly stating it.", "o": ["direct characterization", "indirect characterization", "tone", "metaphor"], "a": 1}, {"cat": "stories2", "v": "🎣", "f": "#41 [Goin' Fishin' - Excerpt 3] Elaine points out that a previous situation involving herself and Lion drinking and riding out on the lake was quite similar to what Neal Anderson had done. This is an example of which?", "b": "parallelism", "h": "Setting two matching situations side by side to show similarity = parallelism.", "o": ["metaphor", "aside", "imagery", "parallelism"], "a": 3}, {"cat": "stories2", "v": "🎣", "f": "#42 [Goin' Fishin' - Excerpt 3] What physical action does Elaine take to emphasize her point to Lion?", "b": "she holds his head under the pool water", "h": "Elaine holds Lion under the water to shock him into facing the truth.", "o": ["she holds his head under the pool water", "she punches him in the stomach", "she kicks him in the @#*%!", "Elaine proves her point by NOT becoming violent"], "a": 0}, {"cat": "stories2", "v": "🎣", "f": "#43 [Goin' Fishin' - Excerpt 3] Elaine's conclusion on why Neal's drinking had caused a tragedy and Lion's had not was which?", "b": "Elaine concludes that there was no real difference", "h": "Elaine forces Lion to see that it was pure chance — there was no real difference between them.", "o": ["fate had favored Lion", "Lion had been driving a car while Neal was driving a boat", "God had protected Lion from tragedy", "Elaine concludes that there was no real difference"], "a": 3}, {"cat": "stories2", "v": "🎣", "f": "#44 [Goin' Fishin' - Excerpt 3] Lion seems to finally come around to the idea of moving on and forgiving Neal Anderson for which reason?", "b": "Lion valued his friendship with Elaine and he did not want to lose his best friend", "h": "Elaine tells him she won't watch him destroy himself; Lion values their friendship too much.", "o": ["Lion was scared that Elaine would beat him up again", "Neal's mom called him and pleaded with him to forgive Neal", "Lion valued his friendship with Elaine and he did not want to lose his best friend", "Lion felt compassion for Neal because he was a drug addict and living on the streets"], "a": 2}, {"cat": "stories2", "v": "🎣", "f": "#45 [Goin' Fishin' - Excerpt 3] The climax of \"Goin' Fishin'\" is which?", "b": "when Lionel goes and finds Neal Anderson by an old bridge and asks him to go fishing", "h": "The turning point where Lionel finally confronts Neal and offers forgiveness (\"go fishin'\").", "o": ["when Lionel goes and finds Neal Anderson by an old bridge and asks him to go fishing", "when Neal Anderson shows up at Lionel's apartment and asks for his forgiveness", "when Lionel is confronted by his friend Elaine about how he is treating Neal Anderson and Lionel breaks down", "when Lionel goes swimming by himself to clear his head and think about what the right thing to do is"], "a": 0}, {"cat": "kite", "v": "🪁", "f": "#46 [Golden Kite, Silver Wind] Which is the protagonist of \"Golden Kite\"?", "b": "the Mandarin", "h": "The Mandarin is the central figure whose choices drive the town's crisis and resolution.", "o": ["the Mandarin", "the Mandarin's daughter", "citizens of the town", "architects & masons"], "a": 0}, {"cat": "kite", "v": "🪁", "f": "#47 [Golden Kite, Silver Wind] Which is the antagonist of \"Golden Kite\"?", "b": "superstition and ignorance", "h": "Superstition and ignorance (fear of omens/shapes) drive both towns toward ruin.", "o": ["superstition and ignorance", "Kwan-Si", "death itself", "fate"], "a": 0}, {"cat": "kite", "v": "🪁", "f": "#48 [Golden Kite, Silver Wind] Within the exposition of \"Golden Kite\", the reader learns all of the following EXCEPT which?", "b": "the Mandarin's daughter will solve the problems for the town", "h": "We don't know she will solve the conflict during the exposition — that comes at the climax!", "o": ["a rival town, Kwan-Si has rebuilt their city walls in the shape of a pig", "the Mandarin has a daughter", "to these people, life was full of symbols and omens and all the indicators were pointing to a tragedy", "the Mandarin's daughter will solve the problems for the town"], "a": 3}, {"cat": "kite", "v": "🪁", "f": "#49 [Golden Kite, Silver Wind] The climax of \"Golden Kite\" is which?", "b": "when the two mandarins accept the Mandarin's daughter's kite and wind compromise solution", "h": "The decisive turning point that ends the destructive wall-building arms race.", "o": ["when famine, death and despair ravage the two rival towns", "when the people of both towns went back to the fields to plant and harvest", "when the two mandarins accept the Mandarin's daughter's kite and wind compromise solution", "when Kwan-Si built its walls like a scabbard to sheath the Mandarin's sword thereby ending the competition"], "a": 2}, {"cat": "kite", "v": "🪁", "f": "#50 [Golden Kite, Silver Wind] When the two mandarins called the Mandarin's daughter, \"a boy, a man, a stone pillar, a warrior and a true and unforgettable son\" it is part of which?", "b": "the falling action", "h": "Happens right after the climax (accepting the compromise) as the conflict winds down.", "o": ["the falling action", "the climax", "the resolution", "the denouement"], "a": 0}, {"cat": "kite", "v": "🪁", "f": "#51 [Golden Kite, Silver Wind] \"...the inhabitants in the Town of the Kite could hear the good clear wind sustaining them. And those in the Town of the Wind could hear the kite singing...\" This is the which?", "b": "resolution", "h": "The peaceful ending showing both towns thriving together = resolution.", "o": ["falling action", "exposition", "resolution", "climax"], "a": 2}, {"cat": "kite", "v": "🪁", "f": "#52 [Golden Kite, Silver Wind] Early on: \"Demons lurked everywhere. Death swam in the wetness of an eye...\" Later: \"Funerals began to appear in the streets...\" This is an example of which?", "b": "foreshadowing", "h": "Early dark imagery hints at the real famine and funerals that happen later.", "o": ["predestination", "flashback", "foreshadowing", "situational irony"], "a": 2}, {"cat": "kite", "v": "🪁", "f": "#53 [Golden Kite, Silver Wind] After the daughter offers a solution, the Mandarin praises her as \"a boy, a man,... an unforgettable son.\" This sexist viewpoint is an example of which?", "b": "verbal irony", "h": "Calling a brilliant daughter a \"son\" as the highest compliment is ironic language.", "o": ["dramatic irony", "an idiom", "symbolism", "verbal irony"], "a": 3}, {"cat": "kite", "v": "🪁", "f": "#54 [Golden Kite, Silver Wind] The Mandarin cries out, \"Oh, what an evil day in an evil year... All is lost! These symbols and signs terrify. Our city will come on evil days.\" This reaction is an example of which?", "b": "hyperbole", "h": "Extreme overreaction/exaggeration (\"All is lost!\") = hyperbole.", "o": ["a metaphor", "a dynamic character", "hyperbole", "symbolism"], "a": 2}, {"cat": "kite", "v": "🪁", "f": "#55 [Golden Kite, Silver Wind] When the daughter ended the feud, the narrator states that, \"disease ran off like a frightened jackal\". This is an example of which?", "b": "simile", "h": "Uses \"like\" to compare disease to a frightened jackal = simile.", "o": ["metaphor", "simile", "idiom", "direct characterization"], "a": 1}, {"cat": "kite", "v": "🪁", "f": "#56 [Golden Kite, Silver Wind] \"Death rattles his cane in the outer courtyard. Poverty made a sound like a wet cough in the shadows of the room.\" This is an example of which?", "b": "personification", "h": "Giving human actions (rattling a cane, coughing) to Death and Poverty = personification.", "o": ["idiom", "setting", "personification", "direct characterization"], "a": 2}, {"cat": "kite", "v": "🪁", "f": "#57 [Golden Kite, Silver Wind] How does the reader reach the conclusion that the Mandarin's daughter is intelligent, humble and kind?", "b": "indirect characterization", "h": "We infer her wisdom and humility through her quiet actions and clever advice.", "o": ["indirect characterization", "direct characterization", "symbolism", "word-of-mouth"], "a": 0}, {"cat": "kite", "v": "🪁", "f": "#58 [Golden Kite, Silver Wind] The Mandarin fears downfall and death, yet his continual rebuilding of the walls brings about the very downfall and death he sought to prevent. This is an example of which?", "b": "irony", "h": "Trying to prevent disaster actually causes that exact disaster = situational irony.", "o": ["irony", "allegory", "predictive behavior", "person vs. fate"], "a": 0}, {"cat": "kite", "v": "🪁", "f": "#59 [Golden Kite, Silver Wind] The Mandarin's daughter's solution to the competition between the towns was to do which?", "b": "to build both towns' walls in such a way - a kite and the wind - that one without the other is nothing", "h": "A kite needs the wind and the wind needs a kite — interdependence brings peace!", "o": ["to sign a peace treaty between the two mandarins ensuring peace", "to engage Kwan-Si in trade and thereby make the towns co-dependent on each other", "to educate the people of the town so they do away with their foolish superstitions and fears", "to build both towns' walls in such a way - a kite and the wind - that one without the other is nothing"], "a": 3}, {"cat": "kite", "v": "🪁", "f": "#60 [Golden Kite, Silver Wind] \"Golden Kite\" is a short anecdote about Asian villages that also represents the Cold War between the US and USSR. This makes \"Golden Kite\" which?", "b": "an allegory", "h": "Allegory = an entire story whose characters/events symbolize a deeper political/moral reality.", "o": ["an allegory", "a simile", "a paradox", "an allusion"], "a": 0}, {"cat": "omm_match", "v": "🐭", "f": "#61 [OMM Match] \"a huge man, shapeless of face, with large, pale eyes, with wide, sloping shoulders; and he walked heavily, dragging his feet a little\"", "b": "Lennie (BC)", "h": "Huge, shapeless face, heavy walk = Lennie.", "o": ["Lennie (BC)", "George (A)", "Slim (C)", "Carlson (AE)"], "a": 0}, {"cat": "omm_match", "v": "🐭", "f": "#62 [OMM Match] \"small and quick, dark of face, with restless eyes and sharp strong features... small, strong hands, slender arms, a thin and bony nose.\"", "b": "George (A)", "h": "Small, quick, sharp features = George.", "o": ["George (A)", "Curley (AB)", "Crooks (B)", "the Boss (AC)"], "a": 0}, {"cat": "omm_match", "v": "🐭", "f": "#63 [OMM Match] \"tall, stoop-shouldered old man... a stick-like wrist, but no hand... bristly white whiskers\"", "b": "Candy (AD)", "h": "Old swamper missing a hand = Candy.", "o": ["Candy (AD)", "Crooks (B)", "Carlson (AE)", "the Boss (AC)"], "a": 0}, {"cat": "omm_match", "v": "🐭", "f": "#64 [OMM Match] \"A little stocky man... blue jean trousers, a flannel shirt, a black, unbuttoned vest and a black coat... a square steel buckle... soiled brown Stetson hat and high-heeled boots.\"", "b": "the Boss (AC)", "h": "Stocky man in black vest/coat & high-heeled boots = the Boss.", "o": ["the Boss (AC)", "Curley (AB)", "Slim (C)", "Carlson (AE)"], "a": 0}, {"cat": "omm_match", "v": "🐭", "f": "#65 [OMM Match] \"a thin young man with a brown face, with brown eyes and a head of tightly curled hair... a work glove on his left hand... high-heeled boots... stiffened and went into a slight crouch.\"", "b": "Curley (AB)", "h": "Vaseline work glove + boxer's crouch = Curley.", "o": ["Curley (AB)", "George (A)", "the Boss (AC)", "Slim (C)"], "a": 0}, {"cat": "omm_match", "v": "🐭", "f": "#66 [OMM Match] \"full, rouged lips and wide-spaced eyes, heavily made up. Her fingernails were red. Her hair hung in little rolled clusters, like sausages. She wore a cotton house dress and red mules...\"", "b": "Curley's wife (D)", "h": "Heavy makeup, red nails/shoes, curled hair = Curley's wife.", "o": ["Curley's wife (D)", "Aunt Clara (E)", "Candy (AD)", "Slim (C)"], "a": 0}, {"cat": "omm_match", "v": "🐭", "f": "#67 [OMM Match] \"He held a crushed Stetson hat under his arm while he combed his long, black, damp hair straight back... he moved with a majesty only achieved by royalty and master craftsmen.\"", "b": "Slim (C)", "h": "Moves with \"majesty\" / prince of the ranch = Slim.", "o": ["Slim (C)", "George (A)", "the Boss (AC)", "Carlson (AE)"], "a": 0}, {"cat": "omm_match", "v": "🐭", "f": "#68 [OMM Match] \"A powerful, big-stomached man...\": heartless and cold, calculating but not overly smart", "b": "Carlson (AE)", "h": "Big-stomached ranch hand who shoots Candy's dog = Carlson.", "o": ["Carlson (AE)", "Lennie (BC)", "the Boss (AC)", "Curley (AB)"], "a": 0}, {"cat": "omm_match", "v": "🐭", "f": "#69 [OMM Match] \"a little fat old woman. She wore thick bull's-eye glasses and she wore a huge gingham apron with pockets... put her hands on her hips, and she frowned disapprovingly...\"", "b": "Aunt Clara (E)", "h": "Lennie's hallucination of his old caretaker = Aunt Clara.", "o": ["Aunt Clara (E)", "Curley's wife (D)", "Candy (AD)", "Crooks (B)"], "a": 0}, {"cat": "omm_match", "v": "🐭", "f": "#70 [OMM Match] \"a stable buck and a cripple\" black, bitter, segregated, angry and vengeful", "b": "Crooks (B)", "h": "Segregated African-American stable buck with a crooked back = Crooks.", "o": ["Crooks (B)", "Candy (AD)", "Carlson (AE)", "Lennie (BC)"], "a": 0}, {"cat": "omm", "v": "🌾", "f": "#71 [OMM] What is George and Lennie's goal or dream?", "b": "to own a small ranch/farm of their own; a stake where they can live independently", "h": "\"Live off the fatta the lan'\" — independence on their own small farm.", "o": ["to eventually stop working on ranches and move to the city", "to gradually work their way north, back to where George has family living", "they don't really have a goal, they just want to avoid trouble at all costs", "to own a small ranch/farm of their own; a stake where they can live independently"], "a": 3}, {"cat": "omm", "v": "🌾", "f": "#72 [OMM] Which is NOT a reason George is constantly lecturing Lennie?", "b": "Lennie won't work hard enough at the jobs", "h": "Lennie is actually an incredible, super-strong worker!", "o": ["Lennie is always getting them into trouble", "Lennie won't work hard enough at the jobs", "Lennie is always accidentally killing his pets", "Lennie can't remember George's directions"], "a": 1}, {"cat": "omm", "v": "🌾", "f": "#73 [OMM] George states that he used to pick on Lennie for fun, but he stopped and now watches out for Lennie. This makes George which?", "b": "dynamic character", "h": "George changed from cruel prankster to devoted protector = dynamic.", "o": ["static character", "dynamic character", "round character", "flat character"], "a": 1}, {"cat": "omm", "v": "🌾", "f": "#74 [OMM] Lennie was a character with a fatal flaw (possibly two flaws) that led to his unfortunate ending. This makes Lennie a which?", "b": "tragic hero", "h": "A good-hearted character brought down by a fatal/tragic flaw = tragic hero.", "o": ["tragic hero", "gothic hero", "romantic hero", "an antihero"], "a": 0}, {"cat": "omm", "v": "🌾", "f": "#75 [OMM] In chapters 1-2, George and Lennie's \"plan\" could best be described as which?", "b": "long term at best and probably not possible", "h": "Before Candy offers his savings, they barely have $10 — it's a distant dream.", "o": ["realistic and imminent", "foreboding and dangerous", "long term at best and probably not possible", "they really had no plan at all"], "a": 2}, {"cat": "omm", "v": "🌾", "f": "#76 [OMM] What event drastically improved the prospects of George and Lennie's plan?", "b": "Candy asking to join the plan and bringing a significant amount of money to the plan", "h": "Candy brings $350 from his accident payout, making the farm suddenly reachable!", "o": ["Curley getting beat up and offering money to stay quiet", "Candy asking to join the plan and bringing a significant amount of money to the plan", "Crooks asking to join and offering to work the garden and do odd jobs", "Slim offering to assist in the purchase of the land and recommend some workers"], "a": 1}, {"cat": "omm", "v": "🌾", "f": "#77 [OMM] Which is NOT a primary conflict in Mice and Men?", "b": "person vs. nature (Lennie/George vs. the Salinas River)", "h": "The Salinas River is a peaceful sanctuary, NOT an enemy/conflict.", "o": ["person vs person (Lennie v. Curly)", "person vs. society (Lennie/George vs. Depression)", "person vs. nature (Lennie/George vs. the Salinas River)", "all of these are correct"], "a": 2}, {"cat": "omm", "v": "🌾", "f": "#78 [OMM] Lennie's greatest attribute was his physical strength which was also his greatest weakness. This is which?", "b": "paradox", "h": "A seemingly contradictory statement that is true = paradox.", "o": ["oxymoron", "hyperbole", "paradox", "onomatopoeia"], "a": 2}, {"cat": "omm", "v": "🌾", "f": "#79 [OMM] Which is a common motif in Mice and Men?", "b": "friendship", "h": "Friendship (and loneliness/isolation) recurs throughout the entire novella.", "o": ["friendship", "anger/hate", "suspicion/mistrust", "hope"], "a": 0}, {"cat": "omm", "v": "🌾", "f": "#80 [OMM] Which scene is the climax of Mice and Men?", "b": "when Lennie breaks Curley's wife's neck", "h": "The point of no return — once Curley's wife dies, the dream is dead and Lennie is doomed.", "o": ["when George shoots Lennie", "when Lennie breaks Curley's wife's neck", "when Lennie crushes Curley's hand", "when Curley finds Lennie dead"], "a": 1}, {"cat": "omm", "v": "🌾", "f": "#81 [OMM] What is the mood created by Steinbeck's description of the bunkhouse at the beginning of Chap. 2?", "b": "lonely/isolation", "h": "Bare walls, apple-box shelves, transient bunks = lonely/isolated mood.", "o": ["lonely/isolation", "friendship/camaraderie", "fear/hate", "suspicion/mystery"], "a": 0}, {"cat": "omm", "v": "🌾", "f": "#82 [OMM] \"...the Salinas River drops in close to the hillside bank and runs deep and green. The water is warm too, for it has slipped twinkling over the yellow sands...\" This description is which?", "b": "imagery", "h": "Vivid sensory details (sight, touch, color) = imagery.", "o": ["illusion", "alliteration", "imagery", "metaphor"], "a": 2}, {"cat": "omm", "v": "🌾", "f": "#83 [OMM] After Curley's wife's death, how does George help Lennie?", "b": "tells the men the wrong way to go", "h": "George sends the lynch mob south so he can reach Lennie at the brush first.", "o": ["tells the men the wrong way to go", "argues over the evidence against Lennie", "steals a gun to protect Lennie with", "all the above"], "a": 0}, {"cat": "omm", "v": "🌾", "f": "#84 [OMM] George shows great kindness to Lennie by which action?", "b": "making sure Lennie is happy before he dies", "h": "George tells the dream of the rabbits one last time so Lennie dies peaceful and happy.", "o": ["covering Lennie's tracks so the men can't find him", "bringing Lennie in safely to jail", "stealing a gun to protect him", "making sure Lennie is happy before he dies"], "a": 3}, {"cat": "omm", "v": "🌾", "f": "#85 [OMM] Which MOST foreshadows Lennie's death?", "b": "Carlson shooting Candy's dog", "h": "Same gun, same spot behind the head — and Candy wishes he'd shot his own dog himself.", "o": ["Lennie and George having to run out of Weed", "Lennie and Curley getting in a fight", "Carlson shooting Candy's dog", "George and Lennie predicting trouble in Soledad"], "a": 2}, {"cat": "omm", "v": "🌾", "f": "#86 [OMM] Despite all of their good intentions, George, Slim and Candy could not protect Lennie from which?", "b": "Lennie", "h": "Lennie's own strength and inability to control himself ultimately seal his fate.", "o": ["Lennie", "Curley", "Curley's wife", "Aunt Clara"], "a": 0}, {"cat": "omm", "v": "🌾", "f": "#87 [OMM] The events in Weed foreshadow which?", "b": "Lennie's trouble in Soledad", "h": "Grabbing a girl's red dress in Weed foreshadows grabbing Curley's wife's hair in Soledad.", "o": ["George and Lennie's farm", "Candy's dog's death", "Lennie's trouble in Soledad", "Lennie's death"], "a": 2}, {"cat": "omm", "v": "🌾", "f": "#88 [OMM] Which is NOT an important theme in Of Mice and Men?", "b": "marriage", "h": "Friendship, social status, and economic status are core themes; marriage is not.", "o": ["friendship", "social status", "economic status", "marriage"], "a": 3}, {"cat": "omm", "v": "🌾", "f": "#89 [OMM] Of Mice and Men's overall theme is based on which?", "b": "\"the best laid plans of mice and men often go awry\"", "h": "Direct quote from Robert Burns's poem \"To a Mouse\" — the source of the title!", "o": ["\"the best laid plans of mice and men often go awry\"", "\"was thus, and always thus shall be\"", "\"it was the best of times, it was the worst of times\"", "\"do unto others as you would have them do unto you\""], "a": 0}, {"cat": "omm", "v": "🌾", "f": "#90 [OMM] Curley's wife does not have a name because.....?", "b": "she is a symbol, she represents danger", "h": "She's referred to only as Curley's possession and symbolizes temptation/danger to the dream.", "o": ["she is an irrelevant character", "she doesn't really change the plot of the story", "she is a symbol, she represents danger", "she chooses to remain nameless"], "a": 2}, {"cat": "omm", "v": "🌾", "f": "#91 [OMM - Excerpt 5] Curley's wife could best be described as which?", "b": "intimidating", "h": "In Excerpt 5 (Crooks's room), she uses racial threats to intimidate and crush Crooks.", "o": ["intimidating", "flirtatious", "friendly", "understanding"], "a": 0}, {"cat": "omm", "v": "🌾", "f": "#92 [OMM - Excerpt 5] Crooks is a complex character for which of the following reasons?", "b": "all of the above contribute to Crooks's complex character", "h": "Skilled stable buck + faces racism/exclusion + educated with his own room/books.", "o": ["Crooks is a skilled laborer, not a migrant worker, and therefore has more stability than the other men", "Crooks is an African-American and must deal with racist talk, exclusion from the group and violence", "Crooks is educated, has his own private residence and is able to accumulate personal possessions", "all of the above contribute to Crooks's complex character"], "a": 3}, {"cat": "omm", "v": "🌾", "f": "#93 [OMM - Excerpt 5] Curley's wife threatens Crooks with which?", "b": "lynching", "h": "She says she could have him \"strung up on a tree so easy it ain't even funny.\"", "o": ["lynching", "arrest", "prison", "getting fired"], "a": 0}, {"cat": "omm", "v": "🌾", "f": "#94 [OMM - Excerpt 5] Which is NOT a reason Crooks picks on Lennie?", "b": "Crooks doesn't like Lennie because Lennie is constantly messing with the pups and horses", "h": "Crooks picks on Lennie out of bitterness at being at the bottom of the ladder — not over pups/horses.", "o": ["the other guys keep Crooks in his place because of his race, so Crooks does the same to Lennie", "Lennie is an easy target for an old ranch hand like Crooks", "Crooks doesn't like Lennie because Lennie is constantly messing with the pups and horses", "because he is usually at the bottom of the social ladder, Crooks likes having someone beneath him"], "a": 2}, {"cat": "omm", "v": "🌾", "f": "#95 [OMM - Excerpt 5] Although he is mentally slow, Lennie has no problem befriending Crooks. This demonstrates which?", "b": "all the above", "h": "Lennie is oblivious to racial norms, likes everyone, and unknowingly breaks social rules.", "o": ["Lennie is oblivious to social norms about race and color", "Lennie doesn't care about race, he seems to like just about everyone", "Lennie's lack of understanding about what is acceptable leads to controversy", "all the above"], "a": 3}, {"cat": "omm", "v": "🌾", "f": "#96 [OMM - Excerpt 5] Crooks realizes his mistake and becomes scared of Lennie because of the dichotomy inside Lennie. What is that dichotomy?", "b": "Lennie has immense physical strength but minimal mental ability", "h": "Dichotomy = sharp contrast between two opposites (huge strength vs. childlike mind).", "o": ["Lennie is a big, fat guy, but is not very strong", "Lennie has immense physical strength but minimal mental ability", "Lennie is a terrifying physical force to men, but a big, lovable \"bear\" to women", "Lennie loves animals but has a strong dislike for humans"], "a": 1}, {"cat": "omm", "v": "🌾", "f": "#97 [OMM - Excerpt 5] Both Crooks and Curley's wife have the same reaction to Lennie and Candy's insistence that they will buy a small farm. What is it?", "b": "they both ridicule the plan and say while migrant workers talk a big game, they usually waste their money on women, cards and booze", "h": "Both have seen hundreds of men dream of land and blow their stakes in town.", "o": ["they both encourage Lenny and Candy and offer their support to the plan", "they both bring up examples of other migrant workers who eventually were able to buy their own land", "they both ridicule the plan and say while migrant workers talk a big game, they usually waste their money on women, cards and booze", "Crooks and Curley's wife do not have the same reaction to Lenny and Candy's plan"], "a": 2}, {"cat": "omm", "v": "🌾", "f": "#98 [OMM - Excerpt 5] \"Crooks said irritably, 'You can come in if you want.'... It was difficult for Crooks to conceal his pleasure with anger.\" This segment is best described how?", "b": "Crooks is inwardly excited to have some companionship, but he seeks to keep his tough exterior persona", "h": "He hides his genuine joy at having company behind an irritable front.", "o": ["Crooks really doesn't want Lennie and Candy in his room or out in the barn with him", "Crooks is inwardly excited to have some companionship, but he seeks to keep his tough exterior persona", "Crooks doesn't really care about Lenny or Candy; he is a proud and simple man who is independent", "Crooks is embarrassed because he is an African-American and Candy and Lennie are white"], "a": 1}, {"cat": "omm", "v": "🌾", "f": "#99 [OMM - Excerpt 5] Candy points out an obvious lie by Curley's wife. What was the lie?", "b": "Curley's wife asked if any of them had seen Curley, but then later states that she knows where Curley and the other men went", "h": "She pretends to be looking for Curley, then admits she knows he went to town/Susy's place.", "o": ["Curley's wife asked if any of them had seen Curley, but then later states that she knows where Curley and the other men went", "Curley's wife stated that she could get Candy fired but she really couldn't", "Curley's wife says she knows that Lennie beat up Curley even though he got his hand caught in a machine", "Curley's wife says she loves Curley even though she really hates him"], "a": 0}, {"cat": "omm", "v": "🌾", "f": "#100 [OMM - Excerpt 5] In the barn, Candy, Crooks and Lennie all try to stand up to Curley's wife. However, they are all left cowering in defeat. Why?", "b": "While Curley's wife has no real power or position in society, she has power over these three - a cripple, an African-American and a mentally disabled man - so she destroys their brief resistance to the social order.", "h": "Steinbeck's hierarchy of power: even the powerless woman outranks the disabled, elderly, and Black men.", "o": ["While Curley's wife has no real power outside of the ranch, she has real power on the ranch because Curley is in love with her and will defend her honor.", "Curley's wife has the only real power that matters, she is a beautiful woman and she will get her way.", "Curley's wife's power comes from being married; the other men are all single and therefore vulnerable.", "While Curley's wife has no real power or position in society, she has power over these three - a cripple, an African-American and a mentally disabled man - so she destroys their brief resistance to the social order."], "a": 3}];
+let deck = [...allCards], idx = 0, flipped = false, mcMode = true, mcLocked = false, easyMode = false;
+const STORAGE_KEY = 'lit_100_progress_v1';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch(e) {}
+let gotSet = new Set(saved.got || []);
+let missedSet = new Set(saved.missed || []);
+let currentShuffledOpts = [];
+
+function saveProgress() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ got:[...gotSet], missed:[...missedSet] })); } catch(e) {} }
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active'); btn.classList.add('active');
+}
+function updateMissedButtons() {
+  const n = missedSet.size;
+  document.getElementById('missed-btn').textContent = `🔁 Missed (${n})`;
+  const topBtn = document.getElementById('rereview-top');
+  topBtn.textContent = `🔁 Re-Review Missed (${n})`;
+  topBtn.style.display = n > 0 ? 'inline-block' : 'none';
+}
+function startMissedReview() { document.getElementById('round-banner').style.display = 'none'; filterCards('missed', document.getElementById('missed-btn')); }
+function filterCards(cat, btn) {
+  document.querySelectorAll('.fc-filters button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (cat === 'all') deck = [...allCards];
+  else if (cat === 'missed') deck = allCards.filter(c => missedSet.has(c.f));
+  else deck = allCards.filter(c => c.cat === cat);
+  if (deck.length === 0) { alert('No missed questions yet — awesome! Showing All.'); deck = [...allCards]; }
+  idx = 0; flipped = false; mcLocked = false; renderCard();
+}
+function shuffleDeck() {
+  for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [deck[i],deck[j]]=[deck[j],deck[i]]; }
+  idx = 0; flipped = false; mcLocked = false; renderCard();
+}
+function resetProgress() {
+  if (!confirm('Reset all Got It & Missed tracking?')) return;
+  gotSet.clear(); missedSet.clear(); saveProgress();
+  document.getElementById('round-banner').style.display = 'none'; renderCard();
+}
+function toggleMC() {
+  mcMode = !mcMode; const b = document.getElementById('mc-toggle');
+  b.classList.toggle('on', mcMode); b.textContent = mcMode ? '🧠 MC: ON' : '🧠 MC: OFF';
+  document.getElementById('flip-controls').style.display = mcMode ? 'none' : 'flex';
+  document.getElementById('mc-controls').style.display = mcMode ? 'flex' : 'none';
+  flipped = false; mcLocked = false; renderCard();
+}
+function toggleEasy() {
+  easyMode = !easyMode; const b = document.getElementById('diff-toggle');
+  b.textContent = easyMode ? '😌 Easy (2 Choices)' : '🔥 Real 4 Choices';
+  b.style.background = easyMode ? 'var(--green)' : 'var(--card)';
+  b.style.color = easyMode ? '#052e16' : 'var(--amber)';
+  b.style.borderColor = easyMode ? 'var(--green)' : 'var(--amber)';
+  renderCard(); if (!gLocked) loadGameQ();
+}
+function buildChoiceList(c) {
+  const mapped = c.o.map((txt, i) => ({ txt, isCorrect: i === c.a }));
+  if (!easyMode) return mapped; // Keep exact A/B/C/D order from real exam!
+  if (mapped.length <= 2) return mapped;
+  const right = mapped.find(x => x.isCorrect);
+  const wrongs = mapped.filter(x => !x.isCorrect);
+  const chosen = [right, wrongs[Math.floor(Math.random()*wrongs.length)]];
+  if (Math.random() < 0.5) chosen.reverse();
+  return chosen;
+}
+function renderCard() {
+  const c = deck[idx];
+  document.getElementById('fc-cat').textContent = c.cat.toUpperCase();
+  document.getElementById('fc-front').textContent = c.f;
+  document.getElementById('fc-counter').textContent = `Question ${idx + 1} of ${deck.length}`;
+  document.getElementById('fc-score').textContent = `Got it: ${gotSet.size} · Missed: ${missedSet.size}`;
+  updateMissedButtons();
+  document.getElementById('fc-bar').style.width = `${Math.min(100, (gotSet.size / allCards.length) * 100)}%`;
+  const backEl = document.getElementById('fc-back'), optsEl = document.getElementById('mc-opts'), hintEl = document.getElementById('fc-hint');
+  if (!mcMode) {
+    optsEl.style.display = 'none'; backEl.textContent = c.b; backEl.style.display = flipped ? 'block' : 'none';
+    hintEl.textContent = flipped ? c.h : 'Tap card to flip';
+  } else {
+    backEl.style.display = 'none'; optsEl.style.display = 'flex'; mcLocked = false;
+    hintEl.textContent = easyMode ? 'Easy Mode (2 choices):' : 'Exact exam choices (A–D):';
+    currentShuffledOpts = buildChoiceList(c);
+    optsEl.innerHTML = currentShuffledOpts.map((o, i) =>
+      `<button class="opt" onclick="pickMC(${i}, this)">${String.fromCharCode(65+i)}. ${o.txt}</button>`
+    ).join('');
+  }
+}
+function onCardClick() { if (!mcMode) { flipped = !flipped; renderCard(); } }
+function pickMC(i, btn) {
+  if (mcLocked) return; mcLocked = true;
+  const c = deck[idx], btns = document.querySelectorAll('#mc-opts .opt');
+  currentShuffledOpts.forEach((o, k) => { btns[k].disabled = true; if (o.isCorrect) btns[k].classList.add('correct'); });
+  const ok = currentShuffledOpts[i].isCorrect;
+  if (ok) { gotSet.add(c.f); missedSet.delete(c.f); } else { btn.classList.add('wrong'); missedSet.add(c.f); }
+  saveProgress(); updateMissedButtons();
+  document.getElementById('fc-hint').textContent = (ok ? '✅ Correct! ' : '❌ Saved to Missed. ') + c.h;
+  document.getElementById('fc-score').textContent = `Got it: ${gotSet.size} · Missed: ${missedSet.size}`;
+  document.getElementById('fc-bar').style.width = `${Math.min(100, (gotSet.size / allCards.length) * 100)}%`;
+}
+function markCard(ok) { const c = deck[idx]; if (ok) { gotSet.add(c.f); missedSet.delete(c.f); } else { missedSet.add(c.f); deck.push(c); } saveProgress(); nextCard(); }
+function nextCard() {
+  if (idx + 1 >= deck.length && missedSet.size > 0) {
+    document.getElementById('round-msg').textContent = `Round done! You missed ${missedSet.size} question(s) — ready to re-review?`;
+    document.getElementById('round-banner').style.display = 'flex';
+  }
+  idx = (idx + 1) % deck.length; flipped = false; renderCard();
+}
+function prevCard() { idx = (idx - 1 + deck.length) % deck.length; flipped = false; renderCard(); }
+
+// Boss Rush
+const bosses = [
+  { id:'stories1', icon:'🏝️', name:'Boss 1: Stories #1–15', hp:100 },
+  { id:'stories2', icon:'🎸', name:'Boss 2: Stories #16–45', hp:100 },
+  { id:'kite', icon:'🪁', name:'Boss 3: Golden Kite #46–60', hp:100 },
+  { id:'omm', icon:'🌾', name:'Boss 4: Mice & Men #71–100', hp:120 },
+  { id:'all', icon:'👑', name:'FINAL BOSS: All 100 Qs', hp:180 }
+];
+let currentBossIdx = 0, bossHP = 100, bossMaxHP = 100, gHearts = 5, gStreak = 0, gScore = 0, g5050 = 1, gHeal = 1;
+let gPool = [], gPoolIdx = 0, gCurOpts = [], gLocked = false, defeatedBosses = new Set();
+function renderBossBar() {
+  document.getElementById('boss-select').innerHTML = bosses.map((b, i) => `
+    <button class="boss-pick ${i === currentBossIdx ? 'active' : ''} ${defeatedBosses.has(i) ? 'defeated' : ''}" onclick="startBoss(${i})">
+      <div style="font-size:1.4rem">${b.icon}</div><div>${b.name}</div>
+      <div style="font-size:.72rem;color:${defeatedBosses.has(i)?'var(--green)':'var(--muted)'}">${defeatedBosses.has(i)?'✅ Defeated':b.hp+' HP'}</div>
+    </button>`).join('');
+}
+function buildGamePool(id) {
+  let pool = id === 'all' ? [...allCards] : allCards.filter(c => c.cat === id);
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
+  return pool;
+}
+function startBoss(bIdx) {
+  currentBossIdx = bIdx; const b = bosses[bIdx];
+  bossMaxHP = b.hp; bossHP = b.hp; gHearts = 5; gStreak = 0; g5050 = 1; gHeal = 1;
+  gPool = buildGamePool(b.id); gPoolIdx = 0;
+  document.getElementById('g-avatar').textContent = b.icon;
+  document.getElementById('g-boss-name').textContent = b.name;
+  document.getElementById('g-banner').textContent = '⚔️ Battle started! Answer right to attack.';
+  renderBossBar(); updateGameHUD(); loadGameQ();
+}
+function updateGameHUD() {
+  document.getElementById('g-hearts').textContent = '❤️'.repeat(Math.max(0,gHearts)) + '🖤'.repeat(Math.max(0,5-gHearts));
+  const mult = gStreak >= 5 ? 2 : gStreak >= 3 ? 1.5 : 1;
+  document.getElementById('g-streak').textContent = `🔥 Streak: ${gStreak} (${mult}x)`;
+  document.getElementById('g-score').textContent = `🏆 ${gScore} pts`;
+  document.getElementById('g-hp-txt').textContent = `${Math.max(0,bossHP)} / ${bossMaxHP} HP`;
+  document.getElementById('g-hp-bar').style.width = `${Math.max(0,(bossHP/bossMaxHP)*100)}%`;
+  document.getElementById('c-5050').textContent = g5050; document.getElementById('c-heal').textContent = gHeal;
+  document.getElementById('pwr-5050').disabled = g5050 <= 0 || gLocked || easyMode;
+  document.getElementById('pwr-heal').disabled = gHeal <= 0 || gHearts >= 5;
+}
+function loadGameQ() {
+  if (bossHP <= 0) {
+    defeatedBosses.add(currentBossIdx); renderBossBar();
+    document.getElementById('g-qtext').textContent = `🎉 DEFEATED ${bosses[currentBossIdx].name}!`;
+    document.getElementById('g-opts').innerHTML = '';
+    const exp = document.getElementById('g-exp'); exp.style.display = 'block';
+    exp.textContent = `Score: ${gScore} pts · Missed questions saved to Tab 1 Re-Review.`;
+    const nxt = document.getElementById('g-next'); nxt.style.display = 'inline-block';
+    nxt.textContent = currentBossIdx + 1 < bosses.length ? `Next Boss (${bosses[currentBossIdx+1].icon}) →` : 'Play Final Boss Again 🔄';
+    nxt.onclick = () => startBoss(currentBossIdx + 1 < bosses.length ? currentBossIdx + 1 : 4);
+    return;
+  }
+  if (gHearts <= 0) {
+    document.getElementById('g-qtext').textContent = `💀 Knocked Out! (${bossHP} HP left)`;
+    document.getElementById('g-opts').innerHTML = '';
+    const exp = document.getElementById('g-exp'); exp.style.display = 'block';
+    exp.textContent = 'Missed questions saved to Tab 1. Ready for a rematch?';
+    const nxt = document.getElementById('g-next'); nxt.style.display = 'inline-block';
+    nxt.textContent = '🔄 Rematch Boss'; nxt.onclick = () => startBoss(currentBossIdx);
+    return;
+  }
+  gLocked = false;
+  if (gPoolIdx >= gPool.length) { gPool = buildGamePool(bosses[currentBossIdx].id); gPoolIdx = 0; }
+  const c = gPool[gPoolIdx++];
+  document.getElementById('g-qtext').textContent = c.f;
+  document.getElementById('g-exp').style.display = 'none';
+  const nxt = document.getElementById('g-next'); nxt.style.display = 'none';
+  nxt.textContent = 'Next Attack →'; nxt.onclick = nextGameQ;
+  gCurOpts = buildChoiceList(c);
+  document.getElementById('g-opts').innerHTML = gCurOpts.map((o, i) =>
+    `<button class="opt" onclick="attack(${i}, this)">${String.fromCharCode(65+i)}. ${o.txt}</button>`).join('');
+  updateGameHUD();
+}
+function attack(i, btn) {
+  if (gLocked) return; gLocked = true;
+  const c = gPool[gPoolIdx - 1], btns = document.querySelectorAll('#g-opts .opt');
+  gCurOpts.forEach((o, k) => { btns[k].disabled = true; if (o.isCorrect) btns[k].classList.add('correct'); });
+  const ok = gCurOpts[i].isCorrect, banner = document.getElementById('g-banner'), av = document.getElementById('g-avatar');
+  if (ok) {
+    gStreak++; const mult = gStreak >= 5 ? 2 : gStreak >= 3 ? 1.5 : 1; const dmg = Math.round(20 * mult);
+    bossHP = Math.max(0, bossHP - dmg); gScore += dmg * 10; gotSet.add(c.f); missedSet.delete(c.f);
+    banner.textContent = `💥 DIRECT HIT! -${dmg} HP${mult > 1 ? ' CRIT!' : ''}`;
+    av.classList.add('hit'); setTimeout(() => av.classList.remove('hit'), 260);
+  } else {
+    btn.classList.add('wrong'); gStreak = 0; gHearts--; missedSet.add(c.f);
+    banner.textContent = '🛡️ Boss hit you (-1 ❤️)! Saved to Missed pile.';
+  }
+  saveProgress(); updateMissedButtons(); updateGameHUD();
+  const exp = document.getElementById('g-exp'); exp.textContent = (ok ? '✅ ' : '❌ ') + c.h; exp.style.display = 'block';
+  document.getElementById('g-next').style.display = 'inline-block';
+}
+function use5050() {
+  if (g5050 <= 0 || gLocked || easyMode) return;
+  const btns = [...document.querySelectorAll('#g-opts .opt')];
+  const wrongs = gCurOpts.map((o, i) => (!o.isCorrect && !btns[i].disabled) ? i : -1).filter(i => i >= 0);
+  if (wrongs.length < 2) return;
+  g5050--; wrongs.slice(0, 2).forEach(i => { btns[i].disabled = true; btns[i].style.opacity = '0.25'; }); updateGameHUD();
+}
+function useHeal() { if (gHeal <= 0 || gHearts >= 5) return; gHeal--; gHearts++; document.getElementById('g-banner').textContent = '💚 Healed +1 Heart!'; updateGameHUD(); }
+function nextGameQ() { loadGameQ(); }
+renderCard(); startBoss(0);
+</script>
+</body>
+</html>
